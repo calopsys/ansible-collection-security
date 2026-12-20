@@ -37,7 +37,7 @@
         state: directory
         owner: root
         group: root
-        mode: '0750'
+        mode: "0750"
 
     - name: "Install python dns provider for {{ item.name }} certificate."
       when: item.dns_pip_provider is defined and item.dns_pip_provider | length > 0
@@ -70,7 +70,7 @@
         dest: "{{ calopsys_certbot_config_dir }}/{{ item.name }}/deploy-hook"
         owner: root
         group: root
-        mode: '0750'
+        mode: "0750"
 
 - name: "Issue {{ item.name }} certificate."
   when: _cert_state == 'issued'

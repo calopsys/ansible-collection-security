@@ -4,7 +4,9 @@ This document provides guidance for AI coding agents working in this Ansible col
 
 ## Project Overview
 
-This is an Ansible collection skeleton for the `calopsys` namespace. Collections are installed at:
+This is the `calopsys.security` Ansible collection. It installs, manages and configures security tools on Debian systems.
+
+Collections are installed at:
 ```
 ~/git/ansible_collections/calopsys/security
 ```
@@ -69,7 +71,7 @@ make changelog.release       # Generate changelog for release
 
 ### Cleanup
 ```bash
-make clean                   # Remove build/, tests/, and .ansible/ directories
+make clean                   # Remove build/ and .ansible/ directories
 ```
 
 ## Project Structure
@@ -78,10 +80,11 @@ make clean                   # Remove build/, tests/, and .ansible/ directories
 .
 ├── .ansible-lint           # ansible-lint configuration
 ├── Makefile               # Build and test commands
-├── galaxy.yml.j2          # Collection metadata template
+├── galaxy.yml             # Collection metadata
 ├── changelogs/
 │   ├── config.yaml        # antsibull-changelog configuration
 │   └── fragments/         # Changelog fragments
+├── examples/              # Example playbooks
 ├── extensions/
 │   └── molecule/          # Molecule integration tests
 │       ├── config.yml     # Global driver/provisioner config
@@ -93,12 +96,6 @@ make clean                   # Remove build/, tests/, and .ansible/ directories
 ├── meta/
 │   ├── runtime.yml        # Ansible version requirements
 │   └── execution-environment.yml  # ansible-builder config
-├── playbooks/             # Collection playbooks
-├── plugins/               # Custom plugins (modules, filters, etc.)
-│   ├── modules/           # Ansible modules
-│   ├── filter/            # Jinja2 filter plugins
-│   ├── lookup/            # Lookup plugins
-│   └── module_utils/      # Shared module utilities
 └── roles/
     └── <rolename>/        # Role directories
         ├── defaults/main.yml
@@ -106,6 +103,7 @@ make clean                   # Remove build/, tests/, and .ansible/ directories
         ├── meta/
         │   ├── main.yml
         │   └── argument_specs.yml
+        ├── README.md
         ├── tasks/
         └── templates/
 ```
@@ -139,19 +137,28 @@ make clean                   # Remove build/, tests/, and .ansible/ directories
 
 ### Tags
 
-Use consistent tag naming: `calopsys_security_<action>`
+Use consistent tag naming: `calopsys_<role>_<action>`
 
 Example:
 ```yaml
 tags: ["calopsys_certbot_install"]
-tags: ["calopsys_certbot_configure"]
+tags: ["calopsys_certbot_certificate"]
 ```
 
 ### Variable Naming
 
 - Use `snake_case` for variable names
-- Prefix variables with `calopsys_` (e.g., `calopsys_myapp_user`)
-- Example: `calopsys_myapp_config_dir`, `calopsys_myapp_env_dir`
+- Prefix variables with `calopsys_<role>_` (e.g., `calopsys_certbot_config_dir`)
+- Example: `calopsys_certbot_config_dir`, `calopsys_certbot_renew_timer_interval`
+
+### Conditionals
+
+```yaml
+- name: "Task with condition."
+  ansible.builtin.debug:
+    msg: "Conditional task"
+  when: "calopsys_certbot_certificates | length > 0"
+```
 
 ### Error Handling
 
@@ -174,6 +181,27 @@ tags: ["calopsys_certbot_configure"]
   # install tasks
   # configure tasks
   ```
+
+### Linting Rules
+
+The following ansible-lint rules are skipped (see `.ansible-lint`):
+- `var-naming[no-role-prefix]` - Variables don't need role prefix
+- `name[casing]` - Task name casing is flexible
+- `name[template]` - Templates in task names are allowed
+- `yaml[line-length]` - Line length limit not enforced
+
+## Dependencies
+
+Install required tools:
+```bash
+pipx install ansible-lint
+pipx install antsibull-changelog
+pipx install aar-doc
+pipx install molecule
+pipx inject molecule molecule-plugins[podman]
+```
+
+Ansible Core 2.20.0+ is required.
 
 ## Best Practices
 

@@ -1,0 +1,4 @@
+---
+breaking_changes:
+  - collection - raised the minimum ansible-core version to 2.20.0.
+  - certbot - renamed the tag ``calopsys_certbot_service`` to ``calopsys_certbot_services``.

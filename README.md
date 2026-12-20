@@ -4,7 +4,7 @@ An Ansible collection for the `calopsys` namespace.
 
 ## Requirements
 
-- Ansible Core >= 2.18.0
+- Ansible Core >= 2.20.0
 - Target: Debian-based systems
 
 ## Installation
@@ -13,7 +13,7 @@ Create a `galaxy_requirements.yml` file:
 
 ```yaml
 collections:
-  - name: https://github.com/calopsys/ansible-collection-security.git
+  - name: git@github.com:calopsys/ansible-collection-security.git
     type: git
     version: "1.0.0"
 ```
@@ -28,10 +28,14 @@ ansible-galaxy collection install -r galaxy_requirements.yml
 Add roles to your playbook:
 
 ```yaml
-- name: "Deploy security."
+- name: "Deploy certbot."
   hosts: all
   roles:
-    - role: calopsys.security.rolename
+    - role: calopsys.security.certbot
+      vars:
+        calopsys_certbot_certificates:
+          - name: "example"
+            config_template: "example.ini.j2"
 ```
 
 ## Role Variables
@@ -44,7 +48,7 @@ Each role has its own set of variables documented in the respective `REFERENCE.m
 ```bash
 make test.sanity              # Run ansible-test sanity
 make molecule                 # Run molecule tests for all roles
-make molecule role=rolename   # Run molecule tests for a specific role
+make molecule role=certbot    # Run molecule tests for a specific role
 make test                     # Run lint, sanity, and molecule tests
 ```
 
@@ -58,7 +62,7 @@ make build
 ### Documentation
 ```bash
 make docs
-make docs role=rolename
+make docs role=certbot
 ```
 
 ## License

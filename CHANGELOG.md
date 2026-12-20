@@ -1,4 +1,4 @@
-# \{\{ collection\_name \}\} Release Notes
+# calopsys\.security Release Notes
 
 **Topics**
 
