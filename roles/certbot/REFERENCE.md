@@ -1,6 +1,6 @@
 <!-- BEGIN_ANSIBLE_DOCS -->
 # Ansible Role: calopsys.security.certbot
-Version: 1.0.0
+Version: 1.0.2
 This role installs, manages and configures certbot on a Debian system.
 
 Tags: certbot, letsencrypt, tls, certificates, security
